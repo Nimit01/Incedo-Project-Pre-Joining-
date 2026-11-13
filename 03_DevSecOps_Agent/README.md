@@ -45,4 +45,4 @@ The executor requires the matching approval event in the audit log, restricts th
 
 ## Current scope and remaining enhancements
 
-The module has an actual local SAST/dependency scan, normalized findings, deterministic triage, local HTML report, audit trail, review plan, approval recording, tests, and CI definition. Screenshots and video evidence are deferred until all modules are finished. Additional adapters or AI-generated narrative can be added later without making either necessary for the current workflow.
+The module has an actual local SAST/dependency scan, normalized findings, deterministic triage, local HTML report, audit trail, review plan, approval recording, tests, and CI definition. The module has been exercised from a clean checkout; screenshots and video are deferred until the final evidence step. Additional adapters or AI-generated narrative are optional.

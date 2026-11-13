@@ -1,6 +1,6 @@
 # AI-Assisted Function Profiling, Network Analytics and Autonomous DevSecOps Toolkit
 
-Three independently deliverable project modules are being implemented from the mentor-confirmed requirements. Integration is optional and comes after the modules work independently.
+Three independently deliverable project modules are implemented from the mentor-confirmed requirements. Each can be submitted on its own; integration is optional.
 
 ## Modules
 
@@ -14,7 +14,7 @@ See [the requirement-by-requirement deliverable status](Documentation/deliverabl
 
 ## Current status
 
-The Cisco analytics pipeline runs from the licensed compressed source archive through a per-device report, with 15 passing tests and preserved run evidence. Module 3 now runs Bandit and pip-audit, normalizes/deduplicates their results, builds an evidence-based report and pending-review action plan, and appends a JSONL audit log; its six tests pass; it creates local issue/patch drafts. The profiler's manual API sample and compiler-instrumented x64 sample have both built and run. The automatic sample reports registered function names and exports JSON; tests cover slow-call thresholds and supported allocation totals. The AddressSanitizer fixture produced a real `heap-use-after-free` report. Ubuntu Valgrind Memcheck also detected the intentional uninitialized stack read; see the diagnostic reports. See [the profiler README](01_Function_Profiler/README.md), [the generated reports](01_Function_Profiler/reports/), and [third-party tool notes](LICENSES_AND_THIRD_PARTY_TOOLS.md).
+The Cisco analytics pipeline runs from its licensed compressed source archive through the per-device report; all 15 tests pass. Module 3 runs Bandit and pip-audit, normalizes and deduplicates findings, builds an evidence-based report and pending-review action plan, and appends a JSONL audit log; all six tests pass. The profiler's explicit API sample and compiler-instrumented x64 sample build and run, with timing and supported allocation totals exported to JSON. AddressSanitizer reported the intentional `heap-use-after-free`, and Ubuntu Valgrind Memcheck detected the intentional uninitialized stack read. Each module also passed local checks from an isolated Git bundle checkout; see [the detailed checkout validation](Documentation/clean_checkout_validation_2026-11-14.md). User-captured screenshots and video remain for the final step. See [the profiler README](01_Function_Profiler/README.md), [the generated reports](01_Function_Profiler/reports/), and [third-party tool notes](LICENSES_AND_THIRD_PARTY_TOOLS.md).
 
 
 
