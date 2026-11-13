@@ -1,0 +1,22 @@
+Module 3 verification 2026-11-14 02:50:59 +05:30
+PowerShell: 7.6.9
+
+== Module 3 unit tests ==
+test_action_requires_exact_human_confirmation_and_does_not_apply (test_approval_gate.ApprovalGateTests.test_action_requires_exact_human_confirmation_and_does_not_apply) ... ok
+test_bandit_paths_are_relative_and_credential_like_message_is_redacted (test_normalizer.FindingNormalizerTests.test_bandit_paths_are_relative_and_credential_like_message_is_redacted) ... ok
+test_duplicate_dependency_advisory_records_collapse_by_fingerprint (test_normalizer.FindingNormalizerTests.test_duplicate_dependency_advisory_records_collapse_by_fingerprint) ... ok
+test_patch_rejected_until_approved_then_hash_checked_and_backed_up (test_patch_application_gate.PatchApplicationGateTests.test_patch_rejected_until_approved_then_hash_checked_and_backed_up) ... ok
+test_patch_rejects_changed_preimage_after_approval (test_patch_application_gate.PatchApplicationGateTests.test_patch_rejects_changed_preimage_after_approval) ... ok
+test_proposal_is_a_reviewable_diff_and_does_not_edit_fixture (test_patch_proposal.PatchProposalTests.test_proposal_is_a_reviewable_diff_and_does_not_edit_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.194s
+
+OK
+== Local scanner orchestration ==
+Scan run: 20261113T212100556706Z
+Normalized findings: 8 (3 SAST, 5 dependency)
+Action plan: pending human review; no changes applied.
+Report: D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\reports\agent_runs\20261113T212100556706Z\report.html
+Audit log: D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\reports\audit\audit_log.jsonl
+Module 3 verification finished; findings are expected in the deliberately vulnerable fixture.

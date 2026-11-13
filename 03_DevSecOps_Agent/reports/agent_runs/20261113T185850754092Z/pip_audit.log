@@ -1,0 +1,101 @@
+$ D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Scripts\pip-audit.exe -r D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\test_repository\requirements-vulnerable.txt --disable-pip --no-deps --vulnerability-service osv --timeout 10 --desc off --aliases off --progress-spinner off --format json --output D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\reports\agent_runs\20261113T185850754092Z\pip_audit.json
+exit_code=1
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+Traceback (most recent call last):
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\urllib3\connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\urllib3\connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='api.osv.dev', port=443): Failed to resolve 'api.osv.dev' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.osv.dev', port=443): Max retries exceeded with url: /v1/query (Caused by NameResolutionError("HTTPSConnection(host='api.osv.dev', port=443): Failed to resolve 'api.osv.dev' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Scripts\pip-audit.exe\__main__.py", line 5, in <module>
+    sys.exit(audit())
+             ~~~~~^^
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\pip_audit\_cli.py", line 554, in audit
+    for spec, vulns in auditor.audit(source):
+                       ~~~~~~~~~~~~~^^^^^^^^
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\pip_audit\_audit.py", line 68, in audit
+    for dep, vulns in self._service.query_all(specs):
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\pip_audit\_service\interface.py", line 180, in query_all
+    yield self.query(spec)
+          ~~~~~~~~~~^^^^^^
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\pip_audit\_service\osv.py", line 70, in query
+    response: requests.Response = self.session.post(
+                                  ~~~~~~~~~~~~~~~~~^
+        url=self.osv_url,
+        ^^^^^^^^^^^^^^^^^
+        data=json.dumps(query),
+        ^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=self.timeout,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\requests\sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\cachecontrol\adapter.py", line 76, in send
+    resp = super().send(request, stream, timeout, verify, cert, proxies)
+  File "D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.osv.dev', port=443): Max retries exceeded with url: /v1/query (Caused by NameResolutionError("HTTPSConnection(host='api.osv.dev', port=443): Failed to resolve 'api.osv.dev' ([Errno 11001] getaddrinfo failed)"))

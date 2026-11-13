@@ -1,0 +1,46 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261112020421
+Username: DESKTOP-42M366S\Asus
+RunAs User: DESKTOP-42M366S\Asus
+Configuration Name: 
+Machine: DESKTOP-42M366S (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\AI_Network_DevSecOps_Project\01_Function_Profiler\tests\run_clean_copy_validation.ps1
+Process ID: 29336
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+Building the copied module from source-only files.
+
+
+
+
+LLVM-MinGW automatic-instrumentation build complete.
+Function profiling demo
+run_workload: calls=2 total_ms=162.465 average_ms=81.233 min_ms=81.172 max_ms=81.293
+compute_task: calls=4 total_ms=1.154 average_ms=0.288 min_ms=0.282 max_ms=0.291
+delay_task: calls=2 total_ms=161.287 average_ms=80.643 min_ms=80.584 max_ms=80.702
+memory_task: calls=2 total_ms=0.018 average_ms=0.009 min_ms=0.003 max_ms=0.015
+Memory: alloc_calls=2 realloc_calls=0 free_calls=2 allocated_bytes=48 freed_bytes=48 outstanding_bytes=0 peak_bytes=24
+LLVM-instrumented JSON report: reports/sample_runs/latest_profile_llvm.json
+SLOW: run_workload max_ms=81.293 threshold_ms=75.000
+SLOW: delay_task max_ms=80.702 threshold_ms=75.000
+PASS: compiler-inserted x64 hooks, slow-call threshold, JSON, and memory totals matched.
+Launching instrumented target: D:\AI_Network_DevSecOps_Project\work\module1_clean_validation_2026-11-12_020419\01_Function_Profiler\dist\auto_profile_llvm.exe
+Profiler report destination: D:\AI_Network_DevSecOps_Project\work\module1_clean_validation_2026-11-12_020419\01_Function_Profiler\reports\sample_runs\latest_profile_from_launcher.json
+Profiler report created: D:\AI_Network_DevSecOps_Project\work\module1_clean_validation_2026-11-12_020419\01_Function_Profiler\reports\sample_runs\latest_profile_from_launcher.json
+PASS: launcher started the instrumented sample and verified its named-function JSON report.
+
+PS>TerminatingError(asan_use_after_free.exe): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: ================================================================="
+PS>TerminatingError(asan_use_after_free.exe): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: ================================================================="
+**********************
+Windows PowerShell transcript end
+End time: 20261112020428
+**********************

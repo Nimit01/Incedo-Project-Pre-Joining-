@@ -1,0 +1,10 @@
+pip-audit dependency-audit attempt (2026-11-12)
+
+Tool: pip-audit 2.10.1, in the module-local .venv
+Manifest: test_repository/requirements-vulnerable.txt (requests==2.19.1)
+
+The first command was run through scanners/run_dependency_audit_demo.ps1. It had not produced output or a report after repeated polling and was manually interrupted. A direct verbose retry with --timeout 10 also remained active without producing a report and was manually interrupted. A --no-deps retry likewise did not finish during the observation window and was interrupted.
+
+Outcome: no dependency-audit finding or clean result is claimed. The manifest is retained as a scanner fixture, but this audit milestone is unresolved until pip-audit can complete and produce machine-readable output. The requests pin was not installed into the project .venv by these attempts.
+
+Follow-up, 2026-11-12: the stall was resolved by running the pinned manifest with --disable-pip --no-deps and the OSV vulnerability service. This avoids dependency resolution/install and queries advisory data for the exact pin. The completed run exited 1 as expected for findings, emitted native JSON, and returned 10 advisory records representing 5 distinct PYSEC IDs for requests 2.19.1. The successful rerun is preserved in pip_audit_vulnerable.json and pip_audit_vulnerable_summary.txt. The package was not installed into the project environment. The initial interrupted attempts above remain in this history; the audit itself now has a verified result.

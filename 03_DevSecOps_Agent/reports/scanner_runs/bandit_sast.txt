@@ -1,0 +1,5 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\reports\scanner_runs\bandit_sast.json

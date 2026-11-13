@@ -1,0 +1,33 @@
+{
+  "dataset": "Cisco Innovation Edge telemetry scenario 2 (BGP clear)",
+  "source_file": "data\\raw\\cisco_ie\\bgpclear.csv.zip",
+  "event_file": "data\\raw\\cisco_ie\\bgpclear_ground_truth.txt",
+  "telemetry_path_filter": "/interfaces/interface/latest/data-rate",
+  "source_data_rows_seen": 743514,
+  "repeated_header_rows_skipped": 77,
+  "non_interface_rate_rows_skipped": 398213,
+  "invalid_rate_rows_skipped": 7,
+  "valid_interface_rate_samples": 345217,
+  "normalized_node_second_rows": 9480,
+  "nodes": [
+    "dr01",
+    "dr02",
+    "dr03",
+    "leaf1",
+    "leaf2",
+    "leaf3",
+    "leaf5",
+    "leaf6",
+    "leaf7",
+    "leaf8",
+    "spine1",
+    "spine2",
+    "spine3",
+    "spine4"
+  ],
+  "event_windows_in_case_file": 11,
+  "event_labeled_node_second_rows": 529,
+  "first_timestamp_utc": "2017-06-29T16:34:34+00:00",
+  "last_timestamp_utc": "2017-06-29T17:24:30+00:00",
+  "note": "Input/output data-rate values are instantaneous interface rates in bit/s. For each node and whole UTC second, repeated sub-second samples are averaged per interface and then interface rates are summed. These sums are telemetry aggregates, not unique end-to-end network throughput. Source event windows are labels from the accompanying case file, not labels inferred by this pipeline."
+}

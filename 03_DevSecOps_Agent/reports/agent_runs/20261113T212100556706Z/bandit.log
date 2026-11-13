@@ -1,0 +1,7 @@
+$ D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Scripts\bandit.exe -r D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\test_repository -f json -o D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\reports\agent_runs\20261113T212100556706Z\bandit.json
+exit_code=1
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\reports\agent_runs\20261113T212100556706Z\bandit.json

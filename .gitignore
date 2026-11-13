@@ -1,0 +1,33 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+build/
+cmake-build-*/
+*.dll
+*.exe
+*.lib
+*.obj
+*.pdb
+*.so
+*.o
+
+# Keep ready-to-run profiler binaries in the packaged distribution folder
+!01_Function_Profiler/dist/
+!01_Function_Profiler/dist/*.dll
+!01_Function_Profiler/dist/*.lib
+!01_Function_Profiler/dist/*.exe
+
+# Local toolchains and downloaded build prerequisites
+/tools/
+/work/
+
+# Generated environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Large convenience extraction of the Cisco source archive; the pipeline streams the ZIP.
+/02_Network_Analytics/data/raw/cisco_ie/extracted/

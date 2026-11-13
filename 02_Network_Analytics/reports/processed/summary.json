@@ -1,0 +1,18 @@
+{
+  "dataset": "LUH vnStat daily network traffic sample",
+  "source_file": "data\\raw\\luh_vnstat_test_daily.csv",
+  "records": 30,
+  "first_timestamp_utc": "2018-06-09T22:00:22+00:00",
+  "last_timestamp_utc": "2018-07-30T22:00:29+00:00",
+  "observed_rx_bytes": 7413458944,
+  "observed_tx_bytes": 11664862208,
+  "observed_total_bytes": 19078321152,
+  "mean_observed_daily_rx_average_bps": 22881.046124,
+  "mean_observed_daily_tx_average_bps": 36002.661136,
+  "peak_observed_daily_total_average_bps": 327436.325926,
+  "peak_day_timestamp_utc": "2018-06-13T22:00:21+00:00",
+  "observed_span_days": 51.000081,
+  "max_inter_record_gap_days": 23.25662,
+  "gaps_over_1_5_days": 1,
+  "interpretation": "RX/TX values are per-day traffic totals from the source CSV. Average bit rates divide each daily total by 86400 seconds; these are not rates derived from cumulative interface-counter deltas."
+}

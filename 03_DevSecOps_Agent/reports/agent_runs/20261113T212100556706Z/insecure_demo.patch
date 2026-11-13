@@ -1,0 +1,30 @@
+--- a/test_repository/insecure_demo.py
++++ b/test_repository/insecure_demo.py
+@@ -1,17 +1,21 @@
+-"""Deliberately unsafe fixture for local scanner validation; never production code."""
++"""Safe replacement draft for a deliberately vulnerable scanner fixture."""
+ 
++import os
+ import subprocess
+ 
+ 
+-DEMO_PASSWORD = "fake-demo-password-not-a-secret"
++ALLOWED_COMMANDS = {"python-version": ["python", "--version"]}
+ 
+ 
+ def run_user_command(user_input: str) -> str:
+-    """Unsafe by design: demonstrates shell injection risk without being executed."""
+-    result = subprocess.run(user_input, shell=True, capture_output=True, text=True)
++    """Run only a named, allow-listed demo command without a shell."""
++    arguments = ALLOWED_COMMANDS.get(user_input)
++    if arguments is None:
++        raise ValueError("unsupported demo command")
++    result = subprocess.run(arguments, shell=False, capture_output=True, text=True, check=False)
+     return result.stdout
+ 
+ 
+ def database_password() -> str:
+-    """Unsafe by design: demonstrates a hard-coded credential pattern."""
+-    return DEMO_PASSWORD
++    """Read the demo credential from the process environment."""
++    return os.environ["APP_DEMO_PASSWORD"]

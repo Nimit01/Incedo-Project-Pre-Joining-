@@ -1,0 +1,129 @@
+{
+  "method": "median absolute deviation modified z-score",
+  "threshold": 3.5,
+  "observations": 30,
+  "metrics": {
+    "rx_average_bps": {
+      "median": 16629.949630000003,
+      "median_absolute_deviation": 2031.1229630000007,
+      "observations": 30,
+      "status": "usable"
+    },
+    "tx_average_bps": {
+      "median": 24696.414815,
+      "median_absolute_deviation": 6204.3496295,
+      "observations": 30,
+      "status": "usable"
+    },
+    "total_average_bps": {
+      "median": 44421.8785185,
+      "median_absolute_deviation": 9566.340741000004,
+      "observations": 30,
+      "status": "usable"
+    }
+  },
+  "candidate_count": 9,
+  "candidates": [
+    {
+      "timestamp_utc": "2018-06-09T22:00:22+00:00",
+      "metric": "rx_average_bps",
+      "observed_value": 44964.788148,
+      "baseline_median": 16629.949630000003,
+      "median_absolute_deviation": 2031.1229630000007,
+      "robust_z_score": 9.409356,
+      "direction": "high",
+      "classification": "statistical_candidate_unlabelled",
+      "score_note": "Modified z-score based on median and median absolute deviation."
+    },
+    {
+      "timestamp_utc": "2018-07-24T04:10:01+00:00",
+      "metric": "rx_average_bps",
+      "observed_value": 62975.525926,
+      "baseline_median": 16629.949630000003,
+      "median_absolute_deviation": 2031.1229630000007,
+      "robust_z_score": 15.390312,
+      "direction": "high",
+      "classification": "statistical_candidate_unlabelled",
+      "score_note": "Modified z-score based on median and median absolute deviation."
+    },
+    {
+      "timestamp_utc": "2018-07-24T22:00:18+00:00",
+      "metric": "rx_average_bps",
+      "observed_value": 34018.702222,
+      "baseline_median": 16629.949630000003,
+      "median_absolute_deviation": 2031.1229630000007,
+      "robust_z_score": 5.774409,
+      "direction": "high",
+      "classification": "statistical_candidate_unlabelled",
+      "score_note": "Modified z-score based on median and median absolute deviation."
+    },
+    {
+      "timestamp_utc": "2018-07-30T22:00:29+00:00",
+      "metric": "rx_average_bps",
+      "observed_value": 84107.757037,
+      "baseline_median": 16629.949630000003,
+      "median_absolute_deviation": 2031.1229630000007,
+      "robust_z_score": 22.407845,
+      "direction": "high",
+      "classification": "statistical_candidate_unlabelled",
+      "score_note": "Modified z-score based on median and median absolute deviation."
+    },
+    {
+      "timestamp_utc": "2018-06-13T22:00:21+00:00",
+      "metric": "tx_average_bps",
+      "observed_value": 304597.333333,
+      "baseline_median": 24696.414815,
+      "median_absolute_deviation": 6204.3496295,
+      "robust_z_score": 30.428701,
+      "direction": "high",
+      "classification": "statistical_candidate_unlabelled",
+      "score_note": "Modified z-score based on median and median absolute deviation."
+    },
+    {
+      "timestamp_utc": "2018-06-19T22:00:29+00:00",
+      "metric": "tx_average_bps",
+      "observed_value": 71176.628148,
+      "baseline_median": 24696.414815,
+      "median_absolute_deviation": 6204.3496295,
+      "robust_z_score": 5.052976,
+      "direction": "high",
+      "classification": "statistical_candidate_unlabelled",
+      "score_note": "Modified z-score based on median and median absolute deviation."
+    },
+    {
+      "timestamp_utc": "2018-06-13T22:00:21+00:00",
+      "metric": "total_average_bps",
+      "observed_value": 327436.325926,
+      "baseline_median": 44421.8785185,
+      "median_absolute_deviation": 9566.340741000004,
+      "robust_z_score": 19.954374,
+      "direction": "high",
+      "classification": "statistical_candidate_unlabelled",
+      "score_note": "Modified z-score based on median and median absolute deviation."
+    },
+    {
+      "timestamp_utc": "2018-06-19T22:00:29+00:00",
+      "metric": "total_average_bps",
+      "observed_value": 96621.605926,
+      "baseline_median": 44421.8785185,
+      "median_absolute_deviation": 9566.340741000004,
+      "robust_z_score": 3.680423,
+      "direction": "high",
+      "classification": "statistical_candidate_unlabelled",
+      "score_note": "Modified z-score based on median and median absolute deviation."
+    },
+    {
+      "timestamp_utc": "2018-07-24T04:10:01+00:00",
+      "metric": "total_average_bps",
+      "observed_value": 112490.477037,
+      "baseline_median": 44421.8785185,
+      "median_absolute_deviation": 9566.340741000004,
+      "robust_z_score": 4.799283,
+      "direction": "high",
+      "classification": "statistical_candidate_unlabelled",
+      "score_note": "Modified z-score based on median and median absolute deviation."
+    }
+  ],
+  "limitations": "The source has no incident labels. Candidates are statistical deviations, not confirmed faults or attacks. Metrics are per-day average rates derived from daily traffic totals. Missing calendar days are not interpolated.",
+  "input_file": "data\\processed\\daily_metrics.csv"
+}

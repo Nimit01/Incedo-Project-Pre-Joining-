@@ -1,0 +1,67 @@
+# Valgrind uninitialized-local runtime check
+
+Date: 2026-11-12
+Environment: User-run Ubuntu guest
+Tool: Valgrind 3.18.1, Memcheck
+Fixture: /tmp/uninitialized_local.c
+Purpose: Demonstrate runtime detection of an intentional uninitialized stack local.
+
+Command run:
+
+    valgrind --tool=memcheck --track-origins=yes --error-exitcode=99 /tmp/uninitialized_local 2>&1 | tee ~/valgrind_uninitialized_run.txt
+
+The following is the terminal output pasted by the user. The raw tee output is in the guest at ~/valgrind_uninitialized_run.txt.
+
+==7878== Memcheck, a memory error detector
+==7878== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==7878== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
+==7878== Command: /tmp/uninitialized_local
+==7878==
+==7878== Conditional jump or move depends on uninitialised value(s)
+==7878==    at 0x48E0A96: __vfprintf_internal (vfprintf-internal.c:1516)
+==7878==    by 0x48CA79E: printf (printf.c:33)
+==7878==    by 0x10916D: main (uninitialized_local.c:6)
+==7878==  Uninitialised value was created by a stack allocation
+==7878==    at 0x109149: main (uninitialized_local.c:4)
+==7878==
+==7878== Use of uninitialised value of size 8
+==7878==    at 0x48C42EB: _itoa_word (_itoa.c:177)
+==7878==    by 0x48DFA7D: __vfprintf_internal (vfprintf-internal.c:1516)
+==7878==    by 0x48CA79E: printf (printf.c:33)
+==7878==    by 0x10916D: main (uninitialized_local.c:6)
+==7878==  Uninitialised value was created by a stack allocation
+==7878==    at 0x109149: main (uninitialized_local.c:4)
+==7878==
+==7878== Conditional jump or move depends on uninitialised value(s)
+==7878==    at 0x48C42FC: _itoa_word (_itoa.c:177)
+==7878==    by 0x48DFA7D: __vfprintf_internal (vfprintf-internal.c:1516)
+==7878==    by 0x48CA79E: printf (printf.c:33)
+==7878==    by 0x10916D: main (uninitialized_local.c:6)
+==7878==  Uninitialised value was created by a stack allocation
+==7878==    at 0x109149: main (uninitialized_local.c:4)
+==7878==
+==7878== Conditional jump or move depends on uninitialised value(s)
+==7878==    at 0x48E0583: __vfprintf_internal (vfprintf-internal.c:1516)
+==7878==    by 0x48CA79E: printf (printf.c:33)
+==7878==    by 0x10916D: main (uninitialized_local.c:6)
+==7878==  Uninitialised value was created by a stack allocation
+==7878==    at 0x109149: main (uninitialized_local.c:4)
+==7878==
+==7878== Conditional jump or move depends on uninitialised value(s)
+==7878==    at 0x48DFBC5: __vfprintf_internal (vfprintf-internal.c:1516)
+==7878==    by 0x48CA79E: printf (printf.c:33)
+==7878==    by 0x10916D: main (uninitialized_local.c:6)
+==7878==  Uninitialised value was created by a stack allocation
+==7878==    at 0x109149: main (uninitialized_local.c:4)
+==7878==
+Value: 0
+==7878==
+==7878== HEAP SUMMARY:
+==7878==     in use at exit: 0 bytes in 0 blocks
+==7878==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==7878== All heap blocks were freed -- no leaks are possible
+==7878==
+==7878== ERROR SUMMARY: 5 errors from 5 contexts (suppressed: 0 from 0)
+
+Interpretation:
+Memcheck reported the intentional uninitialized stack value first created in main at line 4 and consumed at line 6 through printf. It recorded 5 errors from 5 contexts. The heap summary reports no outstanding allocations or leaks. This is a successful demonstration that the runtime diagnostic detects the seeded defect; it is not a clean-memory test and does not establish that the profiler itself is memory-safe.

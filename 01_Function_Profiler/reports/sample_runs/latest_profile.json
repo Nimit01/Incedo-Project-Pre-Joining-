@@ -1,0 +1,9 @@
+{
+  "functions": [
+    {"name": "fast_work", "calls": 3, "total_ms": 2.176900, "average_ms": 0.725633, "min_ms": 0.715400, "max_ms": 0.737900},
+    {"name": "slow_work", "calls": 2, "total_ms": 260.956800, "average_ms": 130.478400, "min_ms": 126.642800, "max_ms": 134.314000},
+    {"name": "recursive_work", "calls": 3, "total_ms": 0.001000, "average_ms": 0.000333, "min_ms": 0.000100, "max_ms": 0.000600},
+    {"name": "threaded_work", "calls": 10, "total_ms": 157.250600, "average_ms": 15.725060, "min_ms": 15.429300, "max_ms": 15.995000}
+  ],
+  "memory": {"alloc_calls": 12, "realloc_calls": 1, "free_calls": 12, "allocated_bytes": 240, "freed_bytes": 240, "outstanding_bytes": 0, "peak_bytes": 64}
+}

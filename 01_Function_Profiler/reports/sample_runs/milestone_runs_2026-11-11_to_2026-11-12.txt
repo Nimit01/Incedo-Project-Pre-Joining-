@@ -1,0 +1,151 @@
+Project: AI-Assisted Function Profiling, Network Analytics and Autonomous DevSecOps Toolkit
+Module: 01_Function_Profiler
+Run date: 2026-11-11 (user-local date)
+Target: Windows x64, MSVC 14.43.34808, Visual Studio 2022 Build Tools 17.13.6
+Result: DLL and sample built; sample executed; timing and allocation assertion matched.
+
+Build commands (run in Developer PowerShell for VS 2022 from the repository root):
+
+Set-Location .\01_Function_Profiler
+New-Item -ItemType Directory -Force build | Out-Null
+cl /nologo /W4 /TC /LD /D AUTOPROF_BUILD src\autoprof.c /I include /link /OUT:build\autoprof.dll /IMPLIB:build\autoprof.lib
+cl /nologo /W4 /TC examples\normal_app\main.c /I include /link /LIBPATH:build autoprof.lib /OUT:build\profiler_demo.exe
+$env:PATH = (Resolve-Path .\build).Path + ';' + $env:PATH
+.\build\profiler_demo.exe
+
+Observed final output:
+
+Function profiling demo
+fast_work: calls=1 total_ms=1.459
+slow_work: calls=1 total_ms=131.516
+Memory: alloc_calls=1 free_calls=1 allocated_bytes=64 freed_bytes=64 outstanding_bytes=0 peak_bytes=64
+Milestone assertion passed: tracked allocation counters matched expected values.
+
+The demo's memory sequence was autoprof_calloc(32, 1), autoprof_realloc(..., 64), autoprof_free(...). Values are from this execution; timings can vary by machine and run.
+
+Iteration notes: an initial DLL compile omitted `/I include` and stopped with a missing-header error. After correcting the command, the sample compile exposed a missing `<stdio.h>` include in the sample. That include was added, and the subsequent full build and output assertion completed successfully. The failures are retained here as development history; the successful output above is the final observed run.
+
+Reusable artifact check:
+
+`dumpbin /exports 01_Function_Profiler\dist\autoprof.dll` confirmed these exported DLL functions:
+
+- autoprof_enter
+- autoprof_exit
+- autoprof_malloc
+- autoprof_calloc
+- autoprof_realloc
+- autoprof_free
+- autoprof_print_summary
+
+Automated milestone check, run from `01_Function_Profiler` using `tests\run_milestone_tests.ps1`:
+
+Function profiling demo
+fast_work: calls=1 total_ms=1.240
+slow_work: calls=1 total_ms=130.001
+Memory: alloc_calls=1 free_calls=1 allocated_bytes=64 freed_bytes=64 outstanding_bytes=0 peak_bytes=64
+PASS: function timing records and tracked allocation counters matched.
+
+AddressSanitizer investigation (not a successful diagnostic run):
+
+A deliberate use-after-free fixture was added at `examples/memory_errors/use_after_free.c`. Building it with MSVC `/fsanitize=address` stopped at link time because `clang_rt.asan_static_runtime_thunk-x86_64.lib` was not present in the selected toolset. An attempt to add the Visual Studio AddressSanitizer component through the installer returned exit code 5007. No use-after-free diagnostic was produced, so this fixture is not counted as a passed test. The earlier successful milestones and their output are unaffected.
+
+Final rerun after clarifying realloc counts and preserving the original pointer on realloc failure (2026-11-11):
+
+Function profiling demo
+fast_work: calls=1 total_ms=1.560
+slow_work: calls=1 total_ms=122.469
+Memory: alloc_calls=1 realloc_calls=1 free_calls=1 allocated_bytes=64 freed_bytes=64 outstanding_bytes=0 peak_bytes=64
+PASS: function timing records and tracked allocation counters matched.
+
+A first rerun after the output format change failed because the assertion script still expected the previous memory line. The assertion was updated to include `realloc_calls=1`; the rerun above passed.
+
+JSON export milestone final run (2026-11-11):
+
+Function profiling demo
+fast_work: calls=1 total_ms=1.494
+slow_work: calls=1 total_ms=127.491
+Memory: alloc_calls=1 realloc_calls=1 free_calls=1 allocated_bytes=64 freed_bytes=64 outstanding_bytes=0 peak_bytes=64
+JSON report: reports/sample_runs/latest_profile.json
+PASS: timing, allocation counters, and JSON report matched.
+
+The generated JSON was parsed by the PowerShell test with `ConvertFrom-Json`; it contained two named function records and the expected memory totals.
+
+Expanded allocation API and JSON validation run (2026-11-11):
+
+Function profiling demo
+fast_work: calls=1 total_ms=1.549
+slow_work: calls=1 total_ms=131.117
+Memory: alloc_calls=2 realloc_calls=1 free_calls=2 allocated_bytes=80 freed_bytes=80 outstanding_bytes=0 peak_bytes=64
+PASS: timing, allocation counters, and JSON report matched.
+
+PowerShell parsed `latest_profile.json` and verified both function records, a slow duration of at least 100 ms, and the exact tracked allocation/reallocation/free totals. The sample now exercises `calloc`, `realloc`, `free`, `malloc`, and `free`.
+
+Final verified run after adding a separate `autoprof_malloc` check and expanding JSON assertions (2026-11-11):
+
+JSON report: reports/sample_runs/latest_profile.json
+Function profiling demo
+fast_work: calls=1 total_ms=1.450
+slow_work: calls=1 total_ms=120.588
+Memory: alloc_calls=2 realloc_calls=1 free_calls=2 allocated_bytes=80 freed_bytes=80 outstanding_bytes=0 peak_bytes=64
+PASS: timing, allocation counters, and JSON report matched.
+
+The test parsed the JSON and checked both call counts, positive fast-work timing, slow-work duration of at least 100 ms, and exact allocation totals. The DLL and sample executable in `dist/` were refreshed from this build.
+
+Timing aggregation and Windows memory diagnostic run (2026-11-11):
+
+Function profiling demo
+fast_work: calls=3 total_ms=2.591 average_ms=0.864 min_ms=0.745 max_ms=1.052
+slow_work: calls=2 total_ms=248.911 average_ms=124.456 min_ms=122.829 max_ms=126.083
+Memory: alloc_calls=2 realloc_calls=1 free_calls=2 allocated_bytes=80 freed_bytes=80 outstanding_bytes=0 peak_bytes=64
+PASS: timing statistics, allocation counters, and JSON report matched.
+
+The JSON check verified 3 fast-work calls, 2 slow-work calls, positive minimum/average/maximum values, and a slow-work minimum above 100 ms. (This was the successful run before the final sample rerun; individual timings vary.)
+
+CRT leak fixture run:
+Detected memory leaks!
+D:\AI_Network_DevSecOps_Project\01_Function_Profiler\examples\memory_errors\crt_debug_heap_leak.c(19) : {148} normal block at [address varies per run], 148 bytes long.
+PASS: CRT debug heap reported the intentional 148-byte leak and source line.
+
+Uninitialized local compile check:
+D:\AI_Network_DevSecOps_Project\01_Function_Profiler\examples\memory_errors\uninitialized_local.c(6) : warning C4700: uninitialized local variable 'uninitialized_value' used
+PASS: MSVC emitted C4700 for the intentional uninitialized local.
+
+Open-source x64 instrumentation and final verification (2026-11-11):
+
+LLVM-MinGW/Clang 23.1.5 compiled the DLL and a workload with `-finstrument-functions`. The automatic-hook test passed with four function-address records and call counts 2, 4, 2, 2. It verified the JSON report and two tracked 24-byte allocations: 48 bytes allocated/freed, zero outstanding, 24-byte peak. The report is `reports/sample_runs/latest_profile_llvm.json`.
+
+AddressSanitizer, built with LLVM-MinGW, reported `heap-use-after-free` at `examples/memory_errors/use_after_free.c:16`; the test passed by confirming that diagnostic and the expected non-zero process exit. Full output is in `reports/diagnostics/asan_use_after_free_2026-11-11.txt`.
+
+The final MSVC x64 explicit-API build and check also passed: 3 fast calls, 2 slow calls, 3 recursive calls, 10 threaded calls; 12 allocations and 12 frees totaling 240 bytes each; zero outstanding and 64-byte peak. The CRT leak and C4700 checks passed in the same verification run.
+
+The LLVM-MinGW archive SHA-256 was checked against the upstream GitHub release asset digest before extraction; details are in `LICENSES_AND_THIRD_PARTY_TOOLS.md`.
+
+Additional automatic-hook experiment (2026-11-11):
+
+A separate MSVC x86 demonstration compiled the sample with `/Gh /GH` and counted repeated and slow function entries/exits using the hook callbacks. It emitted function-address identifiers. The x64 automatic path is now provided by the open-source LLVM-MinGW sample; the x86 source remains a secondary experiment.
+
+Automatic slow-call threshold check (2026-11-11, Windows x64):
+
+The LLVM-MinGW toolchain bootstrap reported that the checksum-verified toolchain was already available. The DLL and demo rebuilt successfully. The automatic instrumentation test reported two instrumented functions over the explicit 75 ms maximum-duration threshold (93.852 ms and 92.837 ms in this run); these correspond to the delayed leaf and its caller under inclusive timing. The JSON and memory assertions also passed: calls 2, 4, 2, 2; 48 bytes allocated and freed; zero outstanding; 24-byte peak. PASS: compiler-inserted x64 hooks, slow-call threshold, JSON, and memory totals matched.
+
+Named-function mapping and launcher verification (2026-11-12):
+
+The LLVM-MinGW instrumented sample registered four C function addresses with `autoprof_register_function_name` before invoking them. The fresh run reported `run_workload` 2 calls, `compute_task` 4, `delay_task` 2, and `memory_task` 2. Maximum times for `run_workload` and `delay_task` were 94.457 ms and 93.870 ms, exceeding the documented 75 ms test threshold. Tracked allocations were 48 bytes allocated/freed, zero outstanding, 24-byte peak. The instrumentation test passed.
+
+The PowerShell controller then launched the packaged `dist\auto_profile_llvm.exe`, set `AUTOPROF_REPORT_PATH`, and created `reports\sample_runs\latest_profile_from_launcher.json`. Its test verified the four named functions and memory totals and passed.
+
+Function names are provided by an explicit application mapping; unknown addresses still display as addresses. This is not automatic PDB symbolication.
+
+Clean source-copy verification (2026-11-12):
+
+`tests/run_clean_copy_validation.ps1` copied source and documentation while excluding `build`, `dist`, and prior reports, then built in `work\module1_clean_validation_2026-11-12`. From that source-only copy, the LLVM-MinGW build passed; the instrumentation test verified named functions, the 75 ms slow-call rule, JSON and allocation totals; the launcher test generated a new report; and the ASan test verified the intentional use-after-free. Full transcript: `reports/sample_runs/clean_copy_validation_2026-11-12.txt`.
+
+MSVC x64 verification after the name-registration API change (2026-11-12):
+
+The explicit-API DLL and sample rebuilt successfully. The test passed with fast_work=3 calls, slow_work=2, recursive_work=3, threaded_work=10, and 240 bytes allocated/freed with zero outstanding and 64-byte peak. The CRT debug-heap check passed for the intentional 148-byte leak at source line 19. The C4700 compile check passed with the expected uninitialized-local warning. These outputs are also captured in the current diagnostic report files.
+
+Final module 1 root run (2026-11-12):
+
+LLVM-MinGW x64 DLL/demo rebuilt. The instrumentation test passed with named counts `run_workload=2`, `compute_task=4`, `delay_task=2`, `memory_task=2`; maxima were 94.949 ms for `run_workload` and 93.384 ms for `delay_task`, both above the 75 ms test threshold. It verified 48 bytes allocated and freed, zero outstanding, 24-byte peak. The launcher test passed and wrote `latest_profile_from_launcher.json`. ASan again reported the intentional use-after-free at `use_after_free.c:16` and the harness verified it.
+
+The MSVC x64 DLL/demo and concurrent/recursive timing test passed after the new registration API. The CRT debug-heap harness was adjusted to capture the intentional diagnostic cleanly; rerun passed with a 148-byte leak at line 19. The C4700 fixture again produced the expected compile-time warning. The Dr. Memory attempts did not produce runtime uninitialized-read findings and are documented separately.

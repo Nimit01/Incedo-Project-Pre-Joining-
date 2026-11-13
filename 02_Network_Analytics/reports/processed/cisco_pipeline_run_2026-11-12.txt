@@ -1,0 +1,40 @@
+Cisco telemetry analytics run 2026-11-14 00:27:23 +05:30
+PowerShell: 7.6.9
+
+== Unit and integration tests ==
+test_flags_known_high_synthetic_outlier (test_anomaly_detection.RobustBaselineTests.test_flags_known_high_synthetic_outlier) ... ok
+test_invalid_baseline_inputs_are_rejected (test_anomaly_detection.RobustBaselineTests.test_invalid_baseline_inputs_are_rejected) ... ok
+test_real_source_rows_produce_unlabelled_candidates (test_anomaly_detection.RobustBaselineTests.test_real_source_rows_produce_unlabelled_candidates) ... ok
+test_zero_mad_is_reported_without_infinite_json_score (test_anomaly_detection.RobustBaselineTests.test_zero_mad_is_reported_without_infinite_json_score) ... ok
+test_per_node_outlier_is_compared_to_event_label_without_claiming_causation (test_cisco_anomaly.CiscoAnomalyTests.test_per_node_outlier_is_compared_to_event_label_without_claiming_causation) ... ok
+test_report_shows_source_labels_and_unknown_ground_truth_limit (test_cisco_report_builder.CiscoReportTests.test_report_shows_source_labels_and_unknown_ground_truth_limit) ... ok
+test_averages_subsecond_samples_before_summing_interfaces_and_labels_event (test_cisco_telemetry.CiscoTelemetryTests.test_averages_subsecond_samples_before_summing_interfaces_and_labels_event) ... ok
+test_real_cisco_archive_streams_expected_records_and_case_windows (test_cisco_telemetry.CiscoTelemetryTests.test_real_cisco_archive_streams_expected_records_and_case_windows) ... ok
+test_repeated_headers_are_skipped_and_nonfinite_rates_rejected (test_cisco_telemetry.CiscoTelemetryTests.test_repeated_headers_are_skipped_and_nonfinite_rates_rejected) ... ok
+test_duplicate_day_index_is_rejected (test_network_analytics.DailyCsvTests.test_duplicate_day_index_is_rejected) ... ok
+test_first_source_row_units_and_average_rate (test_network_analytics.DailyCsvTests.test_first_source_row_units_and_average_rate) ... ok
+test_malformed_column_count_is_rejected (test_network_analytics.DailyCsvTests.test_malformed_column_count_is_rejected) ... ok
+test_real_sample_has_30_rows_in_chronological_order (test_network_analytics.DailyCsvTests.test_real_sample_has_30_rows_in_chronological_order) ... ok
+test_summary_exposes_missing_observation_gap (test_network_analytics.DailyCsvTests.test_summary_exposes_missing_observation_gap) ... ok
+test_report_embeds_three_charts_candidate_table_and_limitations (test_report_builder.HtmlReportTests.test_report_embeds_three_charts_candidate_table_and_limitations) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 44.225s
+
+OK
+== Stream and normalize Cisco source telemetry ==
+Processed 345217 Cisco interface-rate samples.
+Normalized to 9480 node-second rows across 14 devices.
+Source event windows: 11; labeled rows: 529.
+Normalized CSV: data\processed\cisco_bgpclear_metrics.csv
+JSON summary: reports\processed\cisco_bgpclear_summary.json
+== Detect candidates and compare source event windows ==
+Analyzed 9480 node-second rows across 14 nodes.
+Statistical candidate node-seconds: 2963
+Event-window overlap: 414 of 529 labeled node-seconds have candidates.
+JSON report: reports\processed\cisco_bgpclear_anomalies.json
+Overlap is retrospective and does not establish causation or benchmark performance.
+== Generate HTML report ==
+Generated Cisco telemetry report for 9480 device-second rows across 14 devices.
+HTML report: reports\processed\cisco_bgpclear_report.html
+== Cisco analytics pipeline completed ==

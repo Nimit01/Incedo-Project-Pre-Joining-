@@ -1,0 +1,260 @@
+{
+  "method": "deterministic_rules_from_scanner_metadata",
+  "findings": [
+    {
+      "fingerprint": "8ee881d0c324f6da09f0c40c18f1c5b022b5ed24ee65d15cace49352266fa1cc",
+      "scanner": "pip-audit",
+      "category": "dependency",
+      "rule_id": "PYSEC-2018-28",
+      "title": "requests 2.19.1 is reported by pip-audit as affected by PYSEC-2018-28.",
+      "severity": "NOT_PROVIDED",
+      "confidence": "NOT_PROVIDED",
+      "location": {
+        "path": "test_repository/requirements-vulnerable.txt",
+        "line": null
+      },
+      "package": "requests",
+      "package_version": "2.19.1",
+      "advisory_id": "PYSEC-2018-28",
+      "cwe_id": null,
+      "fix_versions": [
+        "2.20.0"
+      ],
+      "advisory_url": "https://osv.dev/vulnerability/PYSEC-2018-28",
+      "evidence_reference": "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/4",
+      "duplicate_occurrences": 2,
+      "evidence_references": [
+        "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/4",
+        "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/5"
+      ],
+      "review_priority": "REVIEW_REQUIRED",
+      "triage_rationale": "pip-audit reported an exact package/version advisory match. Its JSON output did not provide severity, so severity is left unassigned.",
+      "recommended_next_step": "Review the linked advisory and test an upgrade to an available fixed version: 2.20.0.",
+      "triage_method": "deterministic_rules_from_scanner_metadata",
+      "human_review_required": true,
+      "automated_change_applied": false
+    },
+    {
+      "fingerprint": "2a4df37154b60b4156f24ae20a607fff0d1148d01198e4892d8af8f3df27a5d3",
+      "scanner": "pip-audit",
+      "category": "dependency",
+      "rule_id": "PYSEC-2023-74",
+      "title": "requests 2.19.1 is reported by pip-audit as affected by PYSEC-2023-74.",
+      "severity": "NOT_PROVIDED",
+      "confidence": "NOT_PROVIDED",
+      "location": {
+        "path": "test_repository/requirements-vulnerable.txt",
+        "line": null
+      },
+      "package": "requests",
+      "package_version": "2.19.1",
+      "advisory_id": "PYSEC-2023-74",
+      "cwe_id": null,
+      "fix_versions": [
+        "2.31.0"
+      ],
+      "advisory_url": "https://osv.dev/vulnerability/PYSEC-2023-74",
+      "evidence_reference": "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/3",
+      "duplicate_occurrences": 2,
+      "evidence_references": [
+        "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/3",
+        "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/6"
+      ],
+      "review_priority": "REVIEW_REQUIRED",
+      "triage_rationale": "pip-audit reported an exact package/version advisory match. Its JSON output did not provide severity, so severity is left unassigned.",
+      "recommended_next_step": "Review the linked advisory and test an upgrade to an available fixed version: 2.31.0.",
+      "triage_method": "deterministic_rules_from_scanner_metadata",
+      "human_review_required": true,
+      "automated_change_applied": false
+    },
+    {
+      "fingerprint": "be7aaf3f12a989075aa1b8851fb3a0fc6b0a2338eb2f4b3be94264de731d5a47",
+      "scanner": "pip-audit",
+      "category": "dependency",
+      "rule_id": "PYSEC-2026-1872",
+      "title": "requests 2.19.1 is reported by pip-audit as affected by PYSEC-2026-1872.",
+      "severity": "NOT_PROVIDED",
+      "confidence": "NOT_PROVIDED",
+      "location": {
+        "path": "test_repository/requirements-vulnerable.txt",
+        "line": null
+      },
+      "package": "requests",
+      "package_version": "2.19.1",
+      "advisory_id": "PYSEC-2026-1872",
+      "cwe_id": null,
+      "fix_versions": [
+        "2.32.4"
+      ],
+      "advisory_url": "https://osv.dev/vulnerability/PYSEC-2026-1872",
+      "evidence_reference": "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/0",
+      "duplicate_occurrences": 2,
+      "evidence_references": [
+        "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/0",
+        "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/7"
+      ],
+      "review_priority": "REVIEW_REQUIRED",
+      "triage_rationale": "pip-audit reported an exact package/version advisory match. Its JSON output did not provide severity, so severity is left unassigned.",
+      "recommended_next_step": "Review the linked advisory and test an upgrade to an available fixed version: 2.32.4.",
+      "triage_method": "deterministic_rules_from_scanner_metadata",
+      "human_review_required": true,
+      "automated_change_applied": false
+    },
+    {
+      "fingerprint": "5034fc84994bdb1e986d5d33bf55b1c8c0a7946af676c1284669d50882da881c",
+      "scanner": "pip-audit",
+      "category": "dependency",
+      "rule_id": "PYSEC-2026-1873",
+      "title": "requests 2.19.1 is reported by pip-audit as affected by PYSEC-2026-1873.",
+      "severity": "NOT_PROVIDED",
+      "confidence": "NOT_PROVIDED",
+      "location": {
+        "path": "test_repository/requirements-vulnerable.txt",
+        "line": null
+      },
+      "package": "requests",
+      "package_version": "2.19.1",
+      "advisory_id": "PYSEC-2026-1873",
+      "cwe_id": null,
+      "fix_versions": [
+        "2.32.0"
+      ],
+      "advisory_url": "https://osv.dev/vulnerability/PYSEC-2026-1873",
+      "evidence_reference": "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/1",
+      "duplicate_occurrences": 2,
+      "evidence_references": [
+        "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/1",
+        "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/8"
+      ],
+      "review_priority": "REVIEW_REQUIRED",
+      "triage_rationale": "pip-audit reported an exact package/version advisory match. Its JSON output did not provide severity, so severity is left unassigned.",
+      "recommended_next_step": "Review the linked advisory and test an upgrade to an available fixed version: 2.32.0.",
+      "triage_method": "deterministic_rules_from_scanner_metadata",
+      "human_review_required": true,
+      "automated_change_applied": false
+    },
+    {
+      "fingerprint": "88fab1c7931be7cf3a3938d43763b820e3f4e695135efe8bb69112b34a72c39b",
+      "scanner": "pip-audit",
+      "category": "dependency",
+      "rule_id": "PYSEC-2026-2275",
+      "title": "requests 2.19.1 is reported by pip-audit as affected by PYSEC-2026-2275.",
+      "severity": "NOT_PROVIDED",
+      "confidence": "NOT_PROVIDED",
+      "location": {
+        "path": "test_repository/requirements-vulnerable.txt",
+        "line": null
+      },
+      "package": "requests",
+      "package_version": "2.19.1",
+      "advisory_id": "PYSEC-2026-2275",
+      "cwe_id": null,
+      "fix_versions": [
+        "2.33.0"
+      ],
+      "advisory_url": "https://osv.dev/vulnerability/PYSEC-2026-2275",
+      "evidence_reference": "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/2",
+      "duplicate_occurrences": 2,
+      "evidence_references": [
+        "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/2",
+        "reports/agent_runs/20261113T212100556706Z/pip_audit.json#/dependencies/0/vulns/9"
+      ],
+      "review_priority": "REVIEW_REQUIRED",
+      "triage_rationale": "pip-audit reported an exact package/version advisory match. Its JSON output did not provide severity, so severity is left unassigned.",
+      "recommended_next_step": "Review the linked advisory and test an upgrade to an available fixed version: 2.33.0.",
+      "triage_method": "deterministic_rules_from_scanner_metadata",
+      "human_review_required": true,
+      "automated_change_applied": false
+    },
+    {
+      "fingerprint": "5ad7c8c0d7205603e7490318609fa24f22e95ef91fb493e3a94369e96af7c71d",
+      "scanner": "bandit",
+      "category": "sast",
+      "rule_id": "B602",
+      "title": "subprocess call with shell=True identified, security issue.",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "location": {
+        "path": "test_repository/insecure_demo.py",
+        "line": 11
+      },
+      "package": null,
+      "package_version": null,
+      "advisory_id": null,
+      "cwe_id": 78,
+      "fix_versions": [],
+      "advisory_url": "https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html",
+      "evidence_reference": "reports/agent_runs/20261113T212100556706Z/bandit.json#/results/2",
+      "duplicate_occurrences": 1,
+      "evidence_references": [
+        "reports/agent_runs/20261113T212100556706Z/bandit.json#/results/2"
+      ],
+      "review_priority": "HIGH",
+      "triage_rationale": "Bandit reported HIGH severity and HIGH confidence.",
+      "recommended_next_step": "Avoid shell=True for untrusted input; use a fixed executable and validated argument list.",
+      "triage_method": "deterministic_rules_from_scanner_metadata",
+      "human_review_required": true,
+      "automated_change_applied": false
+    },
+    {
+      "fingerprint": "14d629575e9b1306fa7b0e804df797efdd33e30091c85849e7b2f7405da1a8f5",
+      "scanner": "bandit",
+      "category": "sast",
+      "rule_id": "B404",
+      "title": "Consider possible security implications associated with the subprocess module.",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "location": {
+        "path": "test_repository/insecure_demo.py",
+        "line": 3
+      },
+      "package": null,
+      "package_version": null,
+      "advisory_id": null,
+      "cwe_id": 78,
+      "fix_versions": [],
+      "advisory_url": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "evidence_reference": "reports/agent_runs/20261113T212100556706Z/bandit.json#/results/0",
+      "duplicate_occurrences": 1,
+      "evidence_references": [
+        "reports/agent_runs/20261113T212100556706Z/bandit.json#/results/0"
+      ],
+      "review_priority": "LOW",
+      "triage_rationale": "Bandit reported LOW severity and HIGH confidence.",
+      "recommended_next_step": "Review subprocess use in context; this is a low-severity module-level scanner warning.",
+      "triage_method": "deterministic_rules_from_scanner_metadata",
+      "human_review_required": true,
+      "automated_change_applied": false
+    },
+    {
+      "fingerprint": "c55c9cc1069e03568efd8c4f117f68e559c004fa5ed7585553d80d65a391a279",
+      "scanner": "bandit",
+      "category": "sast",
+      "rule_id": "B105",
+      "title": "Possible hardcoded password: [REDACTED]'",
+      "severity": "LOW",
+      "confidence": "MEDIUM",
+      "location": {
+        "path": "test_repository/insecure_demo.py",
+        "line": 6
+      },
+      "package": null,
+      "package_version": null,
+      "advisory_id": null,
+      "cwe_id": 259,
+      "fix_versions": [],
+      "advisory_url": "https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html",
+      "evidence_reference": "reports/agent_runs/20261113T212100556706Z/bandit.json#/results/1",
+      "duplicate_occurrences": 1,
+      "evidence_references": [
+        "reports/agent_runs/20261113T212100556706Z/bandit.json#/results/1"
+      ],
+      "review_priority": "LOW",
+      "triage_rationale": "Bandit reported LOW severity and MEDIUM confidence.",
+      "recommended_next_step": "Move real credentials out of source and use a secrets manager; this repository fixture uses a fake value.",
+      "triage_method": "deterministic_rules_from_scanner_metadata",
+      "human_review_required": true,
+      "automated_change_applied": false
+    }
+  ]
+}

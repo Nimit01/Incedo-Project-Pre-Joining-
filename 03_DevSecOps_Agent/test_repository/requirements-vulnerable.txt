@@ -1,0 +1,2 @@
+# Scanner-only fixture. Do not install this package into the project environment.
+requests==2.19.1

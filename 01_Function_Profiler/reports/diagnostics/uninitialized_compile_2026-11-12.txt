@@ -1,0 +1,2 @@
+﻿uninitialized_local.c
+D:\AI_Network_DevSecOps_Project\01_Function_Profiler\examples\memory_errors\uninitialized_local.c(6) : warning C4700: uninitialized local variable 'uninitialized_value' used

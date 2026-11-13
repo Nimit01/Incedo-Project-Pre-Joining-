@@ -1,0 +1,17 @@
+Windows diagnostic evidence captured from actual runs (2026-11-11).
+
+CRT debug heap intentional leak fixture:
+
+Detected memory leaks!
+Dumping objects ->
+D:\AI_Network_DevSecOps_Project\01_Function_Profiler\examples\memory_errors\crt_debug_heap_leak.c(19) : {148} normal block at [address varies per run], 148 bytes long.
+Object dump complete.
+PASS: CRT debug heap reported the intentional 148-byte leak and source line.
+
+MSVC uninitialized local compile check:
+
+uninitialized_local.c
+D:\AI_Network_DevSecOps_Project\01_Function_Profiler\examples\memory_errors\uninitialized_local.c(6) : warning C4700: uninitialized local variable 'uninitialized_value' used
+PASS: MSVC emitted C4700 for the intentional uninitialized local.
+
+The CRT debug heap test was compiled with `/MDd` and detects the fixture's CRT heap allocation. The C4700 result is a compile-time warning; the undefined-behavior fixture was not run. Neither result demonstrates detection of arbitrary third-party process memory.

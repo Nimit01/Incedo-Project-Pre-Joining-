@@ -1,0 +1,39 @@
+# Dr. Memory uninitialized-read attempt (2026-11-12)
+
+This file records an unsuccessful tool compatibility check; it is not evidence of a runtime finding.
+
+- Host: Windows x64. Dr. Memory identified the OS build as Windows build 26300.
+- Official portable stable package tested: Dr. Memory 2.6.0.
+- Latest available Windows weekly package tested: Dr. Memory 2.6.20434.
+- The package's `bin64\README.txt` says its 64-bit build has preliminary support and does not detect uninitialized reads, so the 32-bit runner was used.
+- A 32-bit C fixture compiled successfully with MSVC and was run under both 32-bit packages. Each runner crashed inside Dr. Memory before starting the target (`0xc06d007f`) and produced no `results.txt`. The newer runner also warned that the application exited abnormally.
+- Conclusion: no runtime uninitialized-read result was obtained on this host. The separate MSVC C4700 compile check still emits the expected uninitialized-local warning; that is compile-time evidence only.
+
+The tool packages were downloaded from the official [Dr. Memory release page](https://drmemory.org/page_download.html). Official docs describe the 64-bit limitation in the package and the runtime check behavior at [Uninitialized Read](https://drmemory.org/page_uninit.html). The downloaded binaries and archives are local ignored tooling and are not submission artifacts.
+
+Local Linux-runtime alternatives checked on 2026-11-12:
+
+- `wsl.exe --list --verbose` returned `Wsl/E_ACCESSDENIED`.
+- Docker Desktop's Linux engine was not running; `docker info` could not open `//./pipe/dockerDesktopLinuxEngine`.
+- `VBoxManage list vms` failed because the VirtualBox client object was not ready and returned `E_ACCESSDENIED`.
+
+At the time of this entry, no Linux Valgrind fixture run had been performed. The actual compiler warning is saved separately at `uninitialized_compile_2026-11-12.txt` and remains compile-time evidence only.
+
+VirtualBox Ubuntu check (2026-11-12):
+
+VirtualBox Manager showed VM `BDA1` configured as `Ubuntu 22.10 (Kinetic Kudu) (64-bit)`. Host-side `VBoxManage` commands returned `E_ACCESSDENIED`, and the computer-use bridge could observe the guest but could not enter terminal commands. The user subsequently installed Valgrind and verified version `valgrind-3.18.1`. No runtime fixture has been run, so no uninitialized-read result is claimed.
+
+Valgrind installation check (2026-11-12):
+
+The user installed the Ubuntu package and ran valgrind --version; the guest reported valgrind-3.18.1. At the time of this entry, only tool availability had been confirmed; a later user-run runtime result is recorded below.
+
+Ubuntu fixture attempt (2026-11-12):
+
+The user attempted to create the temporary uninitialized-local fixture and run it under Valgrind. Compilation did not occur because gcc is not installed (Command 'gcc' not found); consequently /tmp/uninitialized_local did not exist and Valgrind could not start it. At the time of this first attempt, GCC was missing, so compilation and runtime analysis did not occur.
+
+Ubuntu GCC and compile attempt (2026-11-12):
+
+The pasted Ubuntu terminal log shows sudo apt install gcc completed successfully and GCC compiled /tmp/uninitialized_local.c twice. Both compilations emitted the expected -Wuninitialized warning for uninitialized_value. At the time of this captured attempt, the log ended at the shell prompt without a Valgrind invocation. It therefore confirmed compiler evidence only; the subsequent runtime result is recorded below.
+Ubuntu Valgrind runtime result (2026-11-12):
+
+The user ran the fixture under Valgrind 3.18.1 Memcheck with --track-origins=yes. Memcheck traced the uninitialized stack value to main line 4 and its use to printf at line 6, reporting ERROR SUMMARY: 5 errors from 5 contexts. The heap summary reported zero bytes in use at exit and no leaks. This confirms runtime detection of the intentional defect, not a clean memory-safety result. The user-pasted transcript is saved in valgrind_uninitialized_runtime_2026-11-12.txt.
