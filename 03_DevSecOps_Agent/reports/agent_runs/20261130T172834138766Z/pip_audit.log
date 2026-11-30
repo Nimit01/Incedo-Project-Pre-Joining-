@@ -1,0 +1,5 @@
+$ D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\.venv\Scripts\pip-audit.exe -r D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\test_repository\requirements-vulnerable.txt --disable-pip --no-deps --vulnerability-service osv --timeout 10 --desc off --aliases off --progress-spinner off --format json --output D:\AI_Network_DevSecOps_Project\03_DevSecOps_Agent\reports\agent_runs\20261130T172834138766Z\pip_audit.json
+exit_code=1
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+Found 10 known vulnerabilities in 1 package

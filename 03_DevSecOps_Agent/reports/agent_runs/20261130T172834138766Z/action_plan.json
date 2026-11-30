@@ -1,0 +1,81 @@
+{
+  "run_id": "20261130T172834138766Z",
+  "created_utc": "2026-11-30T17:28:39.323528+00:00",
+  "target": "test_repository",
+  "actions": [
+    {
+      "action_id": "8ee881d0c324",
+      "finding_fingerprint": "8ee881d0c324f6da09f0c40c18f1c5b022b5ed24ee65d15cace49352266fa1cc",
+      "description": "Review the linked advisory and test an upgrade to an available fixed version: 2.20.0.",
+      "status": "pending_human_review",
+      "requires_explicit_approval": true,
+      "applied": false
+    },
+    {
+      "action_id": "2a4df37154b6",
+      "finding_fingerprint": "2a4df37154b60b4156f24ae20a607fff0d1148d01198e4892d8af8f3df27a5d3",
+      "description": "Review the linked advisory and test an upgrade to an available fixed version: 2.31.0.",
+      "status": "pending_human_review",
+      "requires_explicit_approval": true,
+      "applied": false
+    },
+    {
+      "action_id": "be7aaf3f12a9",
+      "finding_fingerprint": "be7aaf3f12a989075aa1b8851fb3a0fc6b0a2338eb2f4b3be94264de731d5a47",
+      "description": "Review the linked advisory and test an upgrade to an available fixed version: 2.32.4.",
+      "status": "pending_human_review",
+      "requires_explicit_approval": true,
+      "applied": false
+    },
+    {
+      "action_id": "5034fc84994b",
+      "finding_fingerprint": "5034fc84994bdb1e986d5d33bf55b1c8c0a7946af676c1284669d50882da881c",
+      "description": "Review the linked advisory and test an upgrade to an available fixed version: 2.32.0.",
+      "status": "pending_human_review",
+      "requires_explicit_approval": true,
+      "applied": false
+    },
+    {
+      "action_id": "88fab1c7931b",
+      "finding_fingerprint": "88fab1c7931be7cf3a3938d43763b820e3f4e695135efe8bb69112b34a72c39b",
+      "description": "Review the linked advisory and test an upgrade to an available fixed version: 2.33.0.",
+      "status": "pending_human_review",
+      "requires_explicit_approval": true,
+      "applied": false
+    },
+    {
+      "action_id": "5ad7c8c0d720",
+      "finding_fingerprint": "5ad7c8c0d7205603e7490318609fa24f22e95ef91fb493e3a94369e96af7c71d",
+      "description": "Avoid shell=True for untrusted input; use a fixed executable and validated argument list.",
+      "status": "pending_human_review",
+      "requires_explicit_approval": true,
+      "applied": false
+    },
+    {
+      "action_id": "14d629575e9b",
+      "finding_fingerprint": "14d629575e9b1306fa7b0e804df797efdd33e30091c85849e7b2f7405da1a8f5",
+      "description": "Review subprocess use in context; this is a low-severity module-level scanner warning.",
+      "status": "pending_human_review",
+      "requires_explicit_approval": true,
+      "applied": false
+    },
+    {
+      "action_id": "c55c9cc1069e",
+      "finding_fingerprint": "c55c9cc1069e03568efd8c4f117f68e559c004fa5ed7585553d80d65a391a279",
+      "description": "Move real credentials out of source and use a secrets manager; this repository fixture uses a fake value.",
+      "status": "pending_human_review",
+      "requires_explicit_approval": true,
+      "applied": false
+    },
+    {
+      "action_id": "3890b22a8e72",
+      "description": "Review the proposed local patch for B105 and B602; it uses an allow-listed command and reads the demo password from the environment.",
+      "status": "pending_human_review",
+      "requires_explicit_approval": true,
+      "patch_proposal": "patch_proposal.json",
+      "applied": false
+    }
+  ],
+  "automatic_changes_enabled": false,
+  "external_issue_creation_enabled": false
+}

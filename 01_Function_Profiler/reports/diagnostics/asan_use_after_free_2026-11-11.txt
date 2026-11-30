@@ -1,39 +1,39 @@
 =================================================================
-==11816==ERROR: AddressSanitizer: heap-use-after-free on address 0x1181510a0030 at pc 0x7ff66372154e bp 0x00675011fd80 sp 0x00675011fdc8
-WRITE of size 1 at 0x1181510a0030 thread T0
-    #0 0x7ff66372154d in main D:/AI_Network_DevSecOps_Project/01_Function_Profiler/examples\memory_errors/use_after_free.c:16:15
-    #1 0x7ff66372110c in __tmainCRTStartup /home/runner/work/llvm-mingw/llvm-mingw/mingw-w64/mingw-w64-crt/build-x86_64/../crt/crtexe.c:271:11
-    #2 0x7ffdd51bdda6  (C:\WINDOWS\System32\KERNEL32.DLL+0x18002dda6)
-    #3 0x7ffdd7159c5b  (C:\WINDOWS\SYSTEM32\ntdll.dll+0x1800c9c5b)
+==4116==ERROR: AddressSanitizer: heap-use-after-free on address 0x11db645a0030 at pc 0x7ff6cd9a154e bp 0x0029a36ff6a0 sp 0x0029a36ff6e8
+WRITE of size 1 at 0x11db645a0030 thread T0
+    #0 0x7ff6cd9a154d in main D:/AI_Network_DevSecOps_Project/01_Function_Profiler/examples\memory_errors/use_after_free.c:16:15
+    #1 0x7ff6cd9a110c in __tmainCRTStartup /home/runner/work/llvm-mingw/llvm-mingw/mingw-w64/mingw-w64-crt/build-x86_64/../crt/crtexe.c:271:11
+    #2 0x7fffbaa2dda6  (C:\WINDOWS\System32\KERNEL32.DLL+0x18002dda6)
+    #3 0x7fffbc179c5b  (C:\WINDOWS\SYSTEM32\ntdll.dll+0x1800c9c5b)
 
-0x1181510a0030 is located 0 bytes inside of 8-byte region [0x1181510a0030,0x1181510a0038)
+0x11db645a0030 is located 0 bytes inside of 8-byte region [0x11db645a0030,0x11db645a0038)
 freed by thread T0 here:
-    #0 0x7ffcff6bd861 in free /home/runner/work/llvm-mingw/llvm-mingw/llvm-project/compiler-rt/lib/asan/asan_malloc_win.cpp:78:3
-    #1 0x7ff663721519 in main D:/AI_Network_DevSecOps_Project/01_Function_Profiler/examples\memory_errors/use_after_free.c:13:5
-    #2 0x7ff66372110c in __tmainCRTStartup /home/runner/work/llvm-mingw/llvm-mingw/mingw-w64/mingw-w64-crt/build-x86_64/../crt/crtexe.c:271:11
-    #3 0x7ffdd51bdda6  (C:\WINDOWS\System32\KERNEL32.DLL+0x18002dda6)
-    #4 0x7ffdd7159c5b  (C:\WINDOWS\SYSTEM32\ntdll.dll+0x1800c9c5b)
+    #0 0x7fff2980d861 in free /home/runner/work/llvm-mingw/llvm-mingw/llvm-project/compiler-rt/lib/asan/asan_malloc_win.cpp:78:3
+    #1 0x7ff6cd9a1519 in main D:/AI_Network_DevSecOps_Project/01_Function_Profiler/examples\memory_errors/use_after_free.c:13:5
+    #2 0x7ff6cd9a110c in __tmainCRTStartup /home/runner/work/llvm-mingw/llvm-mingw/mingw-w64/mingw-w64-crt/build-x86_64/../crt/crtexe.c:271:11
+    #3 0x7fffbaa2dda6  (C:\WINDOWS\System32\KERNEL32.DLL+0x18002dda6)
+    #4 0x7fffbc179c5b  (C:\WINDOWS\SYSTEM32\ntdll.dll+0x1800c9c5b)
 
 previously allocated by thread T0 here:
-    #0 0x7ffcff6bd971 in malloc /home/runner/work/llvm-mingw/llvm-mingw/llvm-project/compiler-rt/lib/asan/asan_malloc_win.cpp:87:3
-    #1 0x7ff66372149d in main D:/AI_Network_DevSecOps_Project/01_Function_Profiler/examples\memory_errors/use_after_free.c:6:46
-    #2 0x7ff66372110c in __tmainCRTStartup /home/runner/work/llvm-mingw/llvm-mingw/mingw-w64/mingw-w64-crt/build-x86_64/../crt/crtexe.c:271:11
-    #3 0x7ffdd51bdda6  (C:\WINDOWS\System32\KERNEL32.DLL+0x18002dda6)
-    #4 0x7ffdd7159c5b  (C:\WINDOWS\SYSTEM32\ntdll.dll+0x1800c9c5b)
+    #0 0x7fff2980d971 in malloc /home/runner/work/llvm-mingw/llvm-mingw/llvm-project/compiler-rt/lib/asan/asan_malloc_win.cpp:87:3
+    #1 0x7ff6cd9a149d in main D:/AI_Network_DevSecOps_Project/01_Function_Profiler/examples\memory_errors/use_after_free.c:6:46
+    #2 0x7ff6cd9a110c in __tmainCRTStartup /home/runner/work/llvm-mingw/llvm-mingw/mingw-w64/mingw-w64-crt/build-x86_64/../crt/crtexe.c:271:11
+    #3 0x7fffbaa2dda6  (C:\WINDOWS\System32\KERNEL32.DLL+0x18002dda6)
+    #4 0x7fffbc179c5b  (C:\WINDOWS\SYSTEM32\ntdll.dll+0x1800c9c5b)
 
 SUMMARY: AddressSanitizer: heap-use-after-free D:/AI_Network_DevSecOps_Project/01_Function_Profiler/examples\memory_errors/use_after_free.c:16:15 in main
 Shadow bytes around the buggy address:
-  0x11815109fd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  0x11815109fe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  0x11815109fe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  0x11815109ff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  0x11815109ff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-=>0x1181510a0000: fa fa 00 00 fa fa[fd]fa fa fa fa fa fa fa fa fa
-  0x1181510a0080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x1181510a0100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x1181510a0180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x1181510a0200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x1181510a0280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x11db6459fd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x11db6459fe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x11db6459fe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x11db6459ff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x11db6459ff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x11db645a0000: fa fa 00 00 fa fa[fd]fa fa fa fa fa fa fa fa fa
+  0x11db645a0080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x11db645a0100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x11db645a0180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x11db645a0200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x11db645a0280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -53,4 +53,4 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==11816==ABORTING
+==4116==ABORTING

@@ -35,8 +35,11 @@ try {
         $report.functions[1].max_ms -lt $report.functions[1].average_ms) {
         throw 'JSON slow_work timing statistics did not match'
     }
-    if ($report.functions[2].calls -ne 3 -or $report.functions[2].min_ms -le 0 -or
-        $report.functions[2].max_ms -lt $report.functions[2].min_ms) {
+    # QueryPerformanceCounter may return the same tick around an ultra-short
+    # recursive call on some systems, so a zero minimum is valid. Require a
+    # positive observed maximum and keep the min/max ordering check.
+    if ($report.functions[2].calls -ne 3 -or $report.functions[2].min_ms -lt 0 -or
+        $report.functions[2].max_ms -le 0 -or $report.functions[2].max_ms -lt $report.functions[2].min_ms) {
         throw 'JSON recursive timing statistics did not match'
     }
     if ($report.functions[3].calls -ne 10 -or $report.functions[3].min_ms -le 0 -or

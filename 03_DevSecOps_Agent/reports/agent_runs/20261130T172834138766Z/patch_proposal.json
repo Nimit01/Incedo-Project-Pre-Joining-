@@ -1,0 +1,11 @@
+{
+  "action_id": "3890b22a8e72",
+  "target": "test_repository/insecure_demo.py",
+  "base_sha256": "e2c3f83a272bdb6e81a2c2f3c66d2bb41af28b1ebd5c87ba7f9d6da30b5428dc",
+  "proposed_sha256": "c852d1d3a497e9e64d602ef9d38aadf1cf37d870a99a06161c99e9ccb513a037",
+  "proposed_source": "insecure_demo.proposed.py",
+  "diff_file": "insecure_demo.patch",
+  "status": "pending_human_review",
+  "requires_explicit_approval": true,
+  "applied": false
+}

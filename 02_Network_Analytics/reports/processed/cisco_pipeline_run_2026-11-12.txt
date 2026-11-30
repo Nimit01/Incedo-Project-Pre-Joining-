@@ -1,4 +1,4 @@
-Cisco telemetry analytics run 2026-11-14 00:27:23 +05:30
+Cisco telemetry analytics run 2026-11-30 22:58:04 +05:30
 PowerShell: 7.6.9
 
 == Unit and integration tests ==
@@ -19,7 +19,7 @@ test_summary_exposes_missing_observation_gap (test_network_analytics.DailyCsvTes
 test_report_embeds_three_charts_candidate_table_and_limitations (test_report_builder.HtmlReportTests.test_report_embeds_three_charts_candidate_table_and_limitations) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 44.225s
+Ran 15 tests in 10.558s
 
 OK
 == Stream and normalize Cisco source telemetry ==
