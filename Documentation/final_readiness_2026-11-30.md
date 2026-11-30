@@ -24,4 +24,9 @@ All three module runners were rerun from `D:\AI_Network_DevSecOps_Project` on Wi
 
 - The project is ready to demonstrate the three local workflows and their generated reports.
 - Explain that the memory diagnostic examples are intentionally seeded defects and that the Module 3 fixture is deliberately vulnerable.
-- The repository has no configured Git remote, so GitHub Actions were not run. User-captured screenshots and video remain outstanding.
+- The GitHub URL has now been configured as `origin`, but no GitHub credential is available to this shell, so the push and GitHub Actions run are still pending. User-captured screenshots and video remain outstanding.
+
+## GitHub remote
+
+The local repository now has origin set to https://github.com/Nimit01/Incedo-Project-Pre-Joining-.git. The remote reports no existing refs. The push was attempted but Git Credential Manager could not be launched from this shell, and no interactive credentials were available. No code was transmitted and no GitHub workflow has run. After GitHub authentication is established in an interactive environment, push master to run the workflow.
+
