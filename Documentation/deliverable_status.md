@@ -11,7 +11,7 @@ The project delivers three independently runnable modules. The shared Operations
 | Deliver three independent project modules; integration is optional | Implemented | Source, module READMEs, tests, and generated reports are organized under `01_Function_Profiler/`, `02_Network_Analytics/`, and `03_DevSecOps_Agent/`. |
 | Use reusable, free/open-source tools where practical; keep Gemini optional | Implemented | C library and Python workflows run locally. Module 3 uses Bandit and pip-audit. |
 | Do not claim inspection of arbitrary closed-source apps without compatible instrumentation | Honored | Module 1 profiles compatible instrumented applications and tracks allocations passed through its wrappers. |
-| Include source, instructions, tests, generated reports, and demonstration evidence | Implemented | Source, scripts, tests, and reports are checked in. The walkthrough video is checked in at [`PROJECT_WORKING_VIDEO.mp4`](../PROJECT_WORKING_VIDEO.mp4) and is used as the visual evidence. Per the user's submission decision, separate screenshots from the same video are omitted as redundant. |
+| Include source, instructions, tests, generated reports, and demonstration evidence | Implemented | Source, scripts, tests, and reports are checked in. The walkthrough video is checked in at [`PROJECT_WORKING_VIDEO.mp4`](../PROJECT_WORKING_VIDEO.mp4) and is used as the visual evidence.  |
 
 ## Module 1: C function profiler and memory analysis
 
