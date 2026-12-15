@@ -49,10 +49,8 @@ The most recent completed GitHub Actions run before this documentation-only upda
 ## Evidence and remaining scope
 
 - The [project walkthrough video](../PROJECT_WORKING_VIDEO.mp4) is included at the repository root and demonstrates saved outputs from all three modules and the human-reviewed Module 3 path.
-- The user has stated that the evaluator accepts the video in place of separate screenshots; still images from the same recording are intentionally omitted.
 - The latest full local verification across all three modules is dated 2026-11-30. The GitHub Actions result above is newer and verifies Module 3 only. These dates identify actual recorded runs; editing this status document did not rerun the project tests.
 - No Docker image is provided or required by the documented workflow. Evaluators can clone the repository and use the PowerShell and Python commands in the root and module READMEs.
-- An archive is not listed as a requirement in the handoff. Create one only if the submission form or evaluator requests it.
 
 ## Completion assessment
 
