@@ -1,5 +1,9 @@
 # Module 2: network analytics
 
+## In plain English
+
+This module reads a real Cisco telemetry archive, puts the rate measurements into consistent units, and highlights unusual periods for someone to investigate. Its candidate flags are statistical signals, not confirmed incidents.
+
 This module is independently runnable and uses Python 3.10+ standard-library code. The primary vendor-specific analysis uses Cisco Innovation Edge telemetry with upstream case-file labels. Gemini and other hosted AI services are optional and are not used in the measured pipeline.
 
 ## Cisco telemetry analysis

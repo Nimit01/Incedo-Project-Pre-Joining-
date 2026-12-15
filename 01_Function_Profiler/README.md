@@ -1,5 +1,9 @@
 # Function Profiler
 
+## In plain English
+
+This is a C library for measuring functions in a program built with the required instrumentation. The bundled sample workloads write call counts and timings to JSON. Allocation totals include only calls made through the profiler wrappers.
+
 ## Purpose and scope
 
 This module provides reusable Windows x64 DLL builds for function timing and supported allocation tracking. The primary demo uses compiler-inserted function-entry/exit callbacks from LLVM-MinGW/Clang; a separate sample uses explicit API calls. Both operate on applications built with compatible instrumentation. They do not inspect arbitrary closed-source applications.

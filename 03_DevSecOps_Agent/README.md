@@ -1,5 +1,9 @@
 # Module 3: DevSecOps agent
 
+## In plain English
+
+This module runs two security scanners on a deliberately unsafe local sample. It turns their findings into a report and a proposed action. A person must approve a patch, and the patch can only change the sample or its isolated copy.
+
 This independently deliverable module orchestrates established open-source scanners against its deliberately vulnerable local test repository. It does not scan arbitrary closed-source applications or external targets. Gemini and other hosted AI services are optional; the current triage is deterministic and evidence-grounded.
 
 ## Tools and safe fixtures

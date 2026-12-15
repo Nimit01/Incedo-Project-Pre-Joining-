@@ -1,52 +1,56 @@
-# AI-Assisted Function Profiling, Network Analytics and DevSecOps Toolkit
+# Function Profiling, Network Analytics, and DevSecOps Toolkit
 
-This repository contains three independently deliverable modules developed from the project handoff. Each module has its own implementation, documentation, tests, and generated reports. The local Project Operations Console brings selected saved results together for a presentation; integration is optional for the modules themselves.
+This repository holds three separate project modules. You can build and run each one on its own. The Operations Console gives a local walkthrough of saved outputs from all three modules and the Module 3 review process.
 
-## Project at a glance
+## The project in plain English
 
-| Module | What it does | Main implementation |
-| --- | --- | --- |
-| 1. Function profiler and memory analysis | Measures calls and execution time in compatible instrumented C applications, tracks allocations made through its wrappers, and demonstrates memory diagnostics on intentionally faulty fixtures. | Reusable Windows x64 C DLLs, sample applications, JSON reports, and diagnostic scripts. |
-| 2. Network analytics | Parses Cisco IOS-XR interface telemetry, normalizes rates, identifies statistical anomaly candidates, and creates a self-contained report. | Offline Python pipeline using Cisco Innovation Edge scenario data and supplied event windows. |
-| 3. DevSecOps agent | Runs local security scanners, organizes their findings, prepares review material, and gates a sandbox patch behind human approval. | Python orchestration around Bandit and pip-audit, with deterministic triage, reports, and an audit trail. |
+| Module | What it does |
+|---|---|
+| **1. Function profiler** | Runs the instrumented C samples included here, counts function calls, measures their time, and tracks allocations made through the profiler wrappers. |
+| **2. Network analytics** | Reads Cisco interface telemetry, converts it into per-device rates, and highlights unusual periods for review. |
+| **3. DevSecOps workflow** | Scans a deliberately vulnerable local sample, organizes the findings, and requires human approval before a patch can touch an isolated copy. |
 
-The project uses free/open-source tools where practical. Gemini and other hosted AI services are optional; the core workflows do not require an API key.
+### AI use
 
-## Module 1: C function profiling and memory analysis
+The current project workflows do not call an AI model. Gemini was an optional idea in the handoff, but it is not wired into these runs. Module 3 uses fixed rules and scanner evidence for its triage. The word “agent” describes the coordinated scan, review, approval, and verification steps; it does not mean that the software autonomously changes or deploys production code.
 
-The profiler records call counts and elapsed time statistics (total, average, minimum, and maximum) for functions in compatible applications. It is provided as reusable Windows x64 DLL builds with a public C header and examples. One sample explicitly calls the profiler API; another uses compiler-inserted LLVM/Clang function-entry and function-exit hooks.
+## How the modules work
 
-Allocation counters cover operations routed through the profiler's `malloc`, `calloc`, `realloc`, and `free` wrappers. They report calls, bytes allocated and freed, outstanding bytes, and peak outstanding bytes. Ordinary allocations are not intercepted automatically. The profiler does not reveal the internals of arbitrary closed-source or uninstrumented programs.
+### Module 1: C function profiling and memory analysis
 
-The memory-analysis examples use deliberately seeded defects. Recorded evidence includes AddressSanitizer detection of a use-after-free, the MSVC CRT debug heap's intentional leak report, a compile-time uninitialized-local warning, and a user-run Ubuntu Valgrind Memcheck report for an uninitialized stack read. These are diagnostic demonstrations, not claims that every possible memory error is detected or that the profiler itself has been proven memory-safe.
+The library is built for Windows x64. One sample calls its C API directly; another uses LLVM/Clang compiler-inserted function hooks. Both profile compatible instrumented programs. The library reports calls and total, average, minimum, and maximum duration as JSON.
 
-See [Module 1 build instructions](01_Function_Profiler/README.md), the [C API reference](01_Function_Profiler/docs/api_reference.md), and [architecture notes](01_Function_Profiler/docs/architecture.md).
+Memory counters cover allocations routed through `autoprof_malloc`, `autoprof_calloc`, `autoprof_realloc`, and `autoprof_free`. They do not intercept ordinary allocation calls. The memory examples intentionally contain defects so AddressSanitizer, the MSVC debug heap, compiler warnings, and Ubuntu Valgrind can demonstrate detection. These checks do not prove that the profiler itself is memory-safe.
 
-## Module 2: Cisco network analytics
+### Module 2: Cisco network analytics
 
-The primary pipeline reads the compressed Cisco Innovation Edge telemetry archive directly, filters IOS-XR interface `latest/data-rate` samples, normalizes the source rate units to bit/s, and aggregates samples by device and UTC second. A per-device median/MAD detector identifies statistical candidate periods, which are compared retrospectively with the case file's event windows. The pipeline creates processed data, JSON summaries and candidates, and a local HTML report with charts.
+The pipeline reads the included Cisco Innovation Edge scenario archive and its 11 case-file event windows. It filters IOS-XR interface rate samples, converts the source units to bit/s, aggregates rates by device and UTC second, and runs a per-device median/MAD detector. It writes processed data, JSON results, and a local HTML report.
 
-Candidate periods are statistical indicators, not confirmed incidents. Periods outside the supplied event windows have unknown ground truth, and the comparison is not a held-out accuracy benchmark. The raw Cisco archive's license and attribution are included with the data. A smaller CC0 vnStat daily-traffic example is retained as a separate secondary demonstration.
+The detector marks statistical candidates for review. It does not prove that an event caused a rate change. Candidate periods outside the supplied event windows have unknown ground truth, so the results are retrospective rather than a held-out accuracy benchmark. The archive license and provenance are documented in [Module 2](02_Network_Analytics/README.md).
 
-See [Module 2 documentation](02_Network_Analytics/README.md) and its [data provenance and units](02_Network_Analytics/docs/data_provenance.md).
+### Module 3: DevSecOps agent
 
-## Module 3: DevSecOps agent and human-reviewed action path
+The workflow uses Bandit for Python static analysis and pip-audit for dependency advisories against a deliberately vulnerable local fixture. It normalizes findings, produces evidence-linked triage and an HTML report, and drafts local issue and patch proposals.
 
-The agent operates on the project's deliberately vulnerable local test fixture. It does not scan arbitrary external targets. Its workflow is:
+A separate reviewer must approve a patch before the executor checks the source hashes and applies it to the fixture or a copied sandbox. The system can rescan that copy and records the steps in an audit log. It does not scan arbitrary external targets, submit tickets, deploy changes, or apply a patch without review.
 
-1. **Observe:** run Bandit for Python static-analysis findings and pip-audit for dependency advisories.
-2. **Analyze:** normalize and deduplicate scanner output, retain evidence references, and produce deterministic triage and an HTML report. Missing severity stays unassigned; the agent does not invent it.
-3. **Act:** prepare local issue drafts and a hash-checked patch proposal. A separate human reviewer must explicitly approve the patch action; approval is recorded in the audit trail. Drafts are not submitted to an external issue tracker.
-4. **Verify:** the separate patch executor checks the approval and source hashes, makes a backup, and can modify only the isolated fixture or a copied console sandbox. The workflow can rescan that copy and record the result.
-5. **Close:** record the run's final state and audit events so the completed action path can be reviewed.
+The Operations Console presents the steps as **Observe -> Analyze -> Act -> Verify -> Close**. Its analyst, reviewer, and maintainer roles are local demo roles, not production authentication. The console reads saved reports; it is not a live network monitor.
 
-The local console presents these steps with separate operator, reviewer, and maintainer demo roles. Its temporary tokens are generated in server memory and are for a loopback presentation only; they are not production authentication. The console's sandbox state and demo audit chain are local and ignored by Git. No automatic deployment, external ticket creation, or unreviewed patching is enabled.
+## Recorded results
 
-See [Module 3 documentation](03_DevSecOps_Agent/README.md) for scanner setup and approval commands, and the [Operations Console guide](Demonstrations/operations_console/README.md) for the interactive walkthrough.
+These values come from the reports and validation records in this repository. Timings vary between runs.
 
-## Run the modules
+| Module | Recorded result | Where to check |
+|---|---|---|
+| 1 | The LLVM sample recorded two `run_workload` calls (maximum 91.89 ms) and two `delay_task` calls (maximum 90.34 ms). It tracked 48 bytes allocated and freed, with 0 bytes outstanding. | [Latest LLVM profile](01_Function_Profiler/reports/sample_runs/latest_profile_llvm.json) |
+| 2 | The Cisco run processed 345,217 valid samples into 9,480 per-device/per-second rows across 14 nodes. The detector marked 2,963 candidate node-seconds; 414 of 529 labeled node-seconds overlapped candidates. | [Cisco summary](02_Network_Analytics/reports/processed/cisco_bgpclear_summary.json), [anomaly report](02_Network_Analytics/reports/processed/cisco_bgpclear_report.html) |
+| 3 | The 2026-11-30 local scan produced 8 normalized findings: 3 Bandit findings and 5 unique dependency advisory IDs. Six local tests passed in that recorded run. The latest hosted workflow is available in [GitHub Actions](https://github.com/Nimit01/Incedo-Project-Pre-Joining-/actions/workflows/module3-security-demo.yml). | [Module 3 report](03_DevSecOps_Agent/reports/agent_runs/20261130T172834138766Z/report.html) |
 
-These are Windows PowerShell examples from the repository root. Read each module README for prerequisites and complete details.
+The latest full local verification across all three modules is dated 2026-11-30. It is documented in the [readiness report](Documentation/final_readiness_2026-11-30.md) and the [deliverable status](Documentation/deliverable_status.md). The GitHub Actions workflow checks Module 3 only; it does not replace running Modules 1 and 2.
+
+## Run it on Windows
+
+These commands assume PowerShell is open at the repository root. Read the module README for prerequisites and details.
 
 ### Module 1
 
@@ -55,16 +59,20 @@ Set-Location .\01_Function_Profiler
 .\scripts\bootstrap_llvm_mingw.ps1
 .\scripts\build_llvm_instrumented.ps1
 .\tests\run_llvm_instrumentation_test.ps1
+Set-Location ..
 ```
 
-For the MSVC explicit-API DLL sample, use Developer PowerShell for Visual Studio and run `build.ps1` and `tests\run_milestone_tests.ps1` from `01_Function_Profiler`.
+The explicit-API sample also has an MSVC build path. It requires Developer PowerShell for Visual Studio; see the [Module 1 instructions](01_Function_Profiler/README.md).
 
 ### Module 2
 
 ```powershell
 Set-Location .\02_Network_Analytics
 .\scripts\run_cisco_pipeline.ps1
+Set-Location ..
 ```
+
+The script runs the tests, processes the included Cisco archive, and rebuilds the reports.
 
 ### Module 3
 
@@ -73,11 +81,12 @@ Set-Location .\03_DevSecOps_Agent
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\scripts\run_module3.ps1
+Set-Location ..
 ```
 
-Create the virtual environment and install requirements only on a fresh setup. The scan uses a deliberately vulnerable fixture and the documented scanner options; review Module 3's README before running it.
+Create the virtual environment and install requirements only on a fresh setup. The scanner setup uses package access, and the documented pip-audit run queries OSV.
 
-### Interactive Operations Console
+### Operations Console
 
 From the repository root:
 
@@ -85,31 +94,18 @@ From the repository root:
 py -3.13 .\Demonstrations\operations_console\server.py
 ```
 
-Then open `http://127.0.0.1:8765`. The console displays saved profiler, network, and security results, and demonstrates the operator-reviewer-maintainer sequence. It is a local presentation of saved project evidence, not a live network monitor or production security service.
+Open `http://127.0.0.1:8765`. The server prints temporary demo tokens; they are regenerated at restart and are not production credentials. See the [console guide](Demonstrations/operations_console/README.md).
 
-## Repository map
+## Video evidence
 
-- `01_Function_Profiler/` - C sources, Windows DLL distributions, examples, tests, API documentation, and recorded diagnostic/profile reports.
-- `02_Network_Analytics/` - Python pipeline, licensed source data, processed metrics, tests, provenance, and generated reports.
-- `03_DevSecOps_Agent/` - scanner orchestration, safe test fixture, approval and patch utilities, tests, CI workflow, and reports.
-- `Demonstrations/operations_console/` - local web interface that presents saved results and the sandboxed human-review workflow.
-- `Documentation/` - requirement status, readiness notes, and cross-module project documentation.
-- `Submission_Evidence/` - evidence index and any supplementary artifacts; the project walkthrough video is linked below.
+The [project walkthrough video](PROJECT_WORKING_VIDEO.mp4) is included in this repository. You can also [open the video on GitHub](https://github.com/Nimit01/Incedo-Project-Pre-Joining-/blob/master/PROJECT_WORKING_VIDEO.mp4). It shows saved results from all three modules and the human-reviewed Module 3 path. Separate screenshots are omitted per the submission decision because the video already shows those screens.
 
-Secrets, local virtual environments, caches, downloaded toolchains, extracted convenience data, and temporary operations-console state are excluded by `.gitignore`. The checked-in Module 1 `dist/` binaries are the packaged Windows demo distribution.
+## Repository contents
 
-## Visual evidence
+- `01_Function_Profiler/` contains C source, Windows DLL builds, examples, tests, and profile and memory reports.
+- `02_Network_Analytics/` contains the Python pipeline, licensed Cisco source archive, tests, processed data, and reports.
+- `03_DevSecOps_Agent/` contains scanner orchestration, the local test fixture, approval and patch utilities, tests, and reports.
+- `Demonstrations/operations_console/` contains the local presentation console.
+- `Documentation/` contains project status, provenance, and verification records.
 
-The repository includes [PROJECT_WORKING_VIDEO.mp4](PROJECT_WORKING_VIDEO.mp4), a screen recording that demonstrates saved results from all three modules and the local human-reviewed agent workflow. Separate screenshots are omitted because they would repeat the same screens already captured in the video.
-
-## Verification and project limits
-
-The latest recorded full local verification is dated **2026-11-30**. Its results and scope are summarized in [the readiness report](Documentation/final_readiness_2026-11-30.md), with requirement coverage in [the deliverable status](Documentation/deliverable_status.md). These dates describe recorded runs; they are not a claim that tests were rerun while editing this README. A GitHub Actions workflow definition is included for Module 3; check the repository's Actions tab for hosted workflow results.
-
-Important scope limits:
-
-- Module 1 requires compatible instrumentation and only counts memory operations routed through supported wrappers.
-- Module 2 detects statistical candidates from the supplied dataset; it does not prove causation or generalize beyond that evidence.
-- Module 3 uses a deliberately vulnerable local fixture and human-reviewed sandbox actions; it is not an autonomous production remediation service.
-- The Operations Console uses saved outputs and local demo roles; it does not monitor a live network or provide production identity management.
-
+The project does not need Docker. Local environments, caches, downloaded toolchains, extracted convenience data, and temporary console state are excluded by `.gitignore`. The Windows demo binaries in `01_Function_Profiler/dist/` are included.
