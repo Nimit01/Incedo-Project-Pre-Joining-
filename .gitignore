@@ -29,5 +29,8 @@ cmake-build-*/
 __pycache__/
 .pytest_cache/
 
+# Local operations-console demo state (ephemeral tokens, sandbox and audit chain)
+/Demonstrations/operations_console/state/
+
 # Large convenience extraction of the Cisco source archive; the pipeline streams the ZIP.
 /02_Network_Analytics/data/raw/cisco_ie/extracted/

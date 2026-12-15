@@ -10,6 +10,8 @@ Three independently deliverable project modules are implemented from the mentor-
 
 Gemini is optional; core workflows should work locally without an API key.
 
+For a compact, interactive walkthrough of saved results across all three modules, see the [local Project Operations Console](Demonstrations/operations_console/README.md). It reads the latest reports and demonstrates the human-reviewed Module 3 workflow inside an isolated local sandbox; it does not show live network status.
+
 See [the requirement-by-requirement deliverable status](Documentation/deliverable_status.md) for what is confirmed, implemented, and still outstanding.
 
 ## Current status

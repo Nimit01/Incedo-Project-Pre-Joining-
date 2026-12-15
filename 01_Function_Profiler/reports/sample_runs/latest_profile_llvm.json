@@ -1,9 +1,9 @@
 {
   "functions": [
-    {"name": "run_workload", "calls": 2, "total_ms": 183.400200, "average_ms": 91.700100, "min_ms": 89.352900, "max_ms": 94.047300},
-    {"name": "compute_task", "calls": 4, "total_ms": 1.536000, "average_ms": 0.384000, "min_ms": 0.301800, "max_ms": 0.482800},
-    {"name": "delay_task", "calls": 2, "total_ms": 181.829400, "average_ms": 90.914700, "min_ms": 88.658500, "max_ms": 93.170900},
-    {"name": "memory_task", "calls": 2, "total_ms": 0.026000, "average_ms": 0.013000, "min_ms": 0.004200, "max_ms": 0.021800}
+    {"name": "run_workload", "calls": 2, "total_ms": 182.884800, "average_ms": 91.442400, "min_ms": 90.994200, "max_ms": 91.890600},
+    {"name": "compute_task", "calls": 4, "total_ms": 2.475300, "average_ms": 0.618825, "min_ms": 0.309800, "max_ms": 0.948200},
+    {"name": "delay_task", "calls": 2, "total_ms": 180.367300, "average_ms": 90.183650, "min_ms": 90.025400, "max_ms": 90.341900},
+    {"name": "memory_task", "calls": 2, "total_ms": 0.029600, "average_ms": 0.014800, "min_ms": 0.006300, "max_ms": 0.023300}
   ],
   "memory": {"alloc_calls": 2, "realloc_calls": 0, "free_calls": 2, "allocated_bytes": 48, "freed_bytes": 48, "outstanding_bytes": 0, "peak_bytes": 24}
 }
